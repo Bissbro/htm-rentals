@@ -344,6 +344,7 @@ window.addEventListener("unhandledrejection", function(e) {
         let bookedDates = [];
         const _today = new Date();
         const todayStr = _today.getFullYear() + '-' + String(_today.getMonth()+1).padStart(2,'0') + '-' + String(_today.getDate()).padStart(2,'0');
+        const BOOK_MONTHS_AHEAD = 3; const _cut = new Date(_today.getFullYear(), _today.getMonth() + BOOK_MONTHS_AHEAD, _today.getDate()); const HTM_CUTOFF = _cut.getFullYear() + '-' + String(_cut.getMonth()+1).padStart(2,'0') + '-' + String(_cut.getDate()).padStart(2,'0');
         let currentDate = new Date();
         let currentMonth = currentDate.getMonth();
         let currentYear = currentDate.getFullYear();
@@ -849,7 +850,7 @@ Payment: ${payment}`;
                 generateCalendar(currentMonth, currentYear);
                 return;
             }
-            if ((!startDate || endDate || dateStr < startDate) && dateStr >= '2026-11-20') {
+            if ((!startDate || endDate || dateStr < startDate) && dateStr >= HTM_CUTOFF) {
                 const _n = new Date(dateStr); _n.setDate(_n.getDate() + 1);
                 openInquiryModal(dateStr, _n.toISOString().split('T')[0]);
                 startDate = null; endDate = null;
@@ -900,7 +901,7 @@ Payment: ${payment}`;
                     endDate = dateStr;
                     // Check if checkout is beyond 1-month advance booking window
                     const maxBookAdv = new Date(_today.getFullYear(), _today.getMonth() + 2, 0);
-                    const maxBookAdvStr = '2026-11-20'; // online booking cutoff
+                    const maxBookAdvStr = HTM_CUTOFF; // online booking cutoff
                     if (endDate > maxBookAdvStr) {
                         openInquiryModal(startDate, endDate);
                         startDate = null; endDate = null;
