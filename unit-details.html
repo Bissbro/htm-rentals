@@ -344,7 +344,8 @@ window.addEventListener("unhandledrejection", function(e) {
         let bookedDates = [];
         const _today = new Date();
         const todayStr = _today.getFullYear() + '-' + String(_today.getMonth()+1).padStart(2,'0') + '-' + String(_today.getDate()).padStart(2,'0');
-        const BOOK_MONTHS_AHEAD = 3; const _cut = new Date(_today.getFullYear(), _today.getMonth() + BOOK_MONTHS_AHEAD, _today.getDate()); const HTM_CUTOFF = _cut.getFullYear() + '-' + String(_cut.getMonth()+1).padStart(2,'0') + '-' + String(_cut.getDate()).padStart(2,'0');
+        const BOOK_MONTHS_AHEAD = 3; const _cut = new Date(_today.getFullYear(), _today.getMonth() + BOOK_MONTHS_AHEAD, _today.getDate()); const _rollCut = _cut.getFullYear() + '-' + String(_cut.getMonth()+1).padStart(2,'0') + '-' + String(_cut.getDate()).padStart(2,'0');
+const HTM_CUTOFF = (_rollCut < '2027-02-01') ? _rollCut : '2027-02-01'; // Feb 1 onwards -> inquiry
         let currentDate = new Date();
         let currentMonth = currentDate.getMonth();
         let currentYear = currentDate.getFullYear();
